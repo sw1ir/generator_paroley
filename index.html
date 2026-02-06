@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+ <title>11 Вариант</title>
+ <style type="text/css">
+    html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .login_form {
+    max-width: 500px;
+    display: flex;
+  }
+  .container{
+   width: 100%;
+   height: 100%;
+   display: flex;
+    align-items: center;
+    justify-content: center;
+        flex-direction: column;
+   .password-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px; /* Расстояние между паролем и кнопкой */
+      margin-top: 30px;
+      max-width: 700px;
+      width: 100%;
+    }
+    #statisticsContainer {
+      max-width: 800px;
+      width: 100%;
+      margin-top: 30px;
+      display: none;
+    }
+    
+    .chart-container {
+      height: 300px;
+      margin: 20px 0;
+    }
+    
+    .stats-table {
+      width: 100%;
+      margin-top: 20px;
+    }
+    
+    .stats-table td {
+      padding: 5px 10px;
+      border-bottom: 1px solid #ddd;
+    }
+  }
+ </style>
+</head>
+<body>
+ <div class="container">
+ <div class="input-group flex-nowrap login_form">
+  <span class="input-group-text" id="addon-wrapping">@</span>
+  <input id = "username" type="text" class="form-control" placeholder="Имя пользователя" aria-label="Имя пользователя"
+   aria-describedby="addon-wrapping">
+     <button class="btn btn-outline-secondary" type="button"  id="generate">Сгенерировать пароль</button>
+   </div>
+   <div class="password-row">
+    <div id="password"> </div>
+    <button class="btn btn-outline-secondary" style="display: none;" type="button" id="generate100Pass">еще 100 паролей</button></div>
+    <div class="password-row">
+      <div id="otchet">
+
+      </div>
+      <button class="btn btn-outline-secondary" style="display: none;" type="button" id="generateOtchet">Сформировать отчет</button>
+    </div>
+    <div id="statisticsContainer">
+      <hr class="my-4">
+    
+      <h4>Статистика генерации</h4>
+      <div class="mb-3">
+        <div>Всего сгенерировано паролей: <span id="totalPasswords">0</span></div>
+        <div>Всего символов: <span id="totalChars">0</span></div>
+        <div>Уникальных символов: <span id="uniqueChars">0</span></div>
+      </div>
+
+          <h5>Типы символов:</h5>
+      <div id="typeDistribution" class="mb-3"></div>
+    
+      <div class="chart-container">
+        <canvas id="passwordChart"></canvas>
+      </div>
+
+          <h5>Топ 10 символов по частоте:</h5>
+      <div id="topSymbols"></div>
+    </div>
+ </div>
+</div>
+<script src="index.js"></script>
+</body>
+
+</html>
